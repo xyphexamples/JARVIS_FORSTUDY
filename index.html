@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="JARVIS - Advanced Agentic AI Assistant with Multi-Model Support" />
+  <title>JARVIS — Agentic AI Assistant</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><polygon points='30,2 56,16 56,44 30,58 4,44 4,16' stroke='%2300d4ff' stroke-width='2' fill='none'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='20' font-weight='bold' fill='%2300d4ff'>J</text></svg>" />
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+
+  <!-- Particle Canvas Background -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Main App Container -->
+  <div id="app" class="app-wrapper">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+      
+      <!-- Logo Header -->
+      <div class="sidebar-header">
+        <div class="logo-container">
+          <div class="logo-hex">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="30,2 56,16 56,44 30,58 4,44 4,16" stroke="var(--accent)" stroke-width="1.5" fill="none" />
+              <polygon points="30,10 48,20 48,40 30,50 12,40 12,20" stroke="var(--accent)" stroke-width="0.5" fill="var(--accent-alpha)" opacity="0.3" />
+              <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Orbitron" font-size="14" font-weight="900" fill="var(--accent)">J</text>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-title">JARVIS</span>
+            <span class="logo-sub">AGENTIC AI v2.5</span>
+          </div>
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle" title="Toggle Sidebar">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <!-- System Status -->
+      <div class="system-status">
+        <div class="status-row">
+          <span class="status-dot active" id="statusDot"></span>
+          <span class="status-label" id="statusLabel">SYSTEM ONLINE</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label dim">NEURAL CORE</span>
+          <div class="status-bar"><div class="status-fill" id="statusFill" style="width:100%"></div></div>
+          <span class="status-pct" id="statusPct">100%</span>
+        </div>
+      </div>
+
+      <!-- Model Selector -->
+      <div class="sidebar-section">
+        <div class="section-label">AI ENGINE</div>
+        <div class="model-list" id="modelList">
+          <button class="model-btn active" data-model="auto">
+            <span class="model-icon">⚡</span>
+            <span class="model-name">Auto Route</span>
+            <span class="model-badge smart">SMART</span>
+          </button>
+          <button class="model-btn" data-model="groq">
+            <span class="model-icon">🚀</span>
+            <span class="model-name">LLaMA 3.3 70B</span>
+            <span class="model-badge free">FREE</span>
+          </button>
+          <button class="model-btn" data-model="gemini">
+            <span class="model-icon">♊</span>
+            <span class="model-name">Gemini 2.0 Flash</span>
+            <span class="model-badge free">FREE</span>
+          </button>
+          <button class="model-btn" data-model="openai">
+            <span class="model-icon">⬡</span>
+            <span class="model-name">GPT-4o</span>
+            <span class="model-badge">OpenAI</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Conversation History -->
+      <div class="sidebar-section flex-grow">
+        <div class="section-label">MEMORY LOG</div>
+        <div class="history-list" id="historyList">
+          <div class="history-empty">No conversations yet</div>
+        </div>
+      </div>
+
+      <!-- Sidebar Footer Actions -->
+      <div class="sidebar-footer">
+        <button class="icon-btn" id="themeToggle" title="Toggle Theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="apiKeyBtn" title="Configure API Keys">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+          </svg>
+        </button>
+        <button class="icon-btn danger" id="clearChatBtn" title="Clear Chat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6l-1 14H6L5 6"/>
+            <path d="M10 11v6"/>
+            <path d="M14 11v6"/>
+            <path d="M9 6V4h6v2"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <span></span><span></span><span></span>
+          </button>
+          <div class="breadcrumb">
+            <span class="breadcrumb-item active">COMMAND CENTER</span>
+          </div>
+        </div>
+        <div class="topbar-center">
+          <div class="jarvis-hud">
+            <div class="hud-ring"></div>
+            <div class="hud-ring ring2"></div>
+            <div class="hud-core"></div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="api-status" id="apiStatus">
+            <span class="dot"></span>
+            <span class="api-label">READY</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Chat Area -->
+      <section class="chat-area" id="chatArea">
+
+        <!-- Welcome Screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-logo">
+            <div class="welcome-hex-outer">
+              <div class="welcome-hex-inner">
+                <span>J.A.R.V.I.S</span>
+              </div>
+            </div>
+            <div class="welcome-rings">
+              <div class="w-ring r1"></div>
+              <div class="w-ring r2"></div>
+              <div class="w-ring r3"></div>
+            </div>
+          </div>
+          <h1 class="welcome-title">Just A Rather Very Intelligent System</h1>
+          <p class="welcome-sub">Agentic AI Assistant — Multi-Model Intelligence Engine</p>
+
+          <div class="suggestions-grid">
+            <button class="suggestion-card" data-prompt="Analyze the latest trends in artificial intelligence and summarize the top 5 breakthroughs.">
+              <span class="suggestion-icon">🔬</span>
+              <span class="suggestion-text">Analyze AI trends & breakthroughs</span>
+            </button>
+            <button class="suggestion-card" data-prompt="Write a Python script that creates a REST API using FastAPI with proper error handling.">
+              <span class="suggestion-icon">💻</span>
+              <span class="suggestion-text">Code a FastAPI REST API</span>
+            </button>
+            <button class="suggestion-card" data-prompt="Create a detailed 7-day itinerary for a trip to Japan, including hidden gems and local food spots.">
+              <span class="suggestion-icon">🌍</span>
+              <span class="suggestion-text">Plan a Japan itinerary</span>
+            </button>
+            <button class="suggestion-card" data-prompt="Explain quantum computing using simple analogies that anyone could understand.">
+              <span class="suggestion-icon">⚛️</span>
+              <span class="suggestion-text">Explain quantum computing simply</span>
+            </button>
+            <button class="suggestion-card" data-prompt="Write a compelling short story set in a cyberpunk dystopia where AI has become sentient.">
+              <span class="suggestion-icon">✍️</span>
+              <span class="suggestion-text">Write a cyberpunk story</span>
+            </button>
+            <button class="suggestion-card" data-prompt="What are the most effective strategies for learning a new programming language in 30 days?">
+              <span class="suggestion-icon">🧠</span>
+              <span class="suggestion-text">Fast learning strategies</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Messages Container -->
+        <div class="messages-container" id="messagesContainer"></div>
+
+      </section>
+
+      <!-- Typing Indicator -->
+      <div class="typing-indicator hidden" id="typingIndicator">
+        <div class="typing-avatar">
+          <svg viewBox="0 0 60 60">
+            <polygon points="30,2 56,16 56,44 30,58 4,44 4,16" stroke="var(--accent)" stroke-width="1.5" fill="none"/>
+            <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Orbitron" font-size="14" fill="var(--accent)">J</text>
+          </svg>
+        </div>
+        <div class="typing-bubble">
+          <span class="typing-text" id="typingText">JARVIS is processing...</span>
+          <div class="typing-dots">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="model-tag" id="activeModelTag">AUTO</div>
+      </div>
+
+      <!-- Input Area -->
+      <footer class="input-area">
+        <div class="input-container" id="inputContainer">
+          <div class="input-prefix">
+            <span class="input-chevron">&gt;_</span>
+          </div>
+          <textarea
+            id="userInput"
+            class="chat-input"
+            placeholder="Issue a command to JARVIS... (Shift+Enter for newline)"
+            rows="1"
+            maxlength="4000"
+          ></textarea>
+          <div class="input-actions">
+            <span class="char-count" id="charCount">0/4000</span>
+            <button class="send-btn" id="sendBtn" title="Send (Enter)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="input-hints">
+          <span>Enter to send</span>
+          <span>Shift+Enter for newline</span>
+          <span>/help for commands</span>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- ===== API KEY MODAL ===== -->
+  <div class="modal-overlay hidden" id="apiKeyModal">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2>🔑 API CONFIGURATION</h2>
+        <button class="modal-close" id="apiKeyClose">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Configure your API keys to activate JARVIS. Keys are stored locally in your browser and never shared.</p>
+        
+        <div class="config-section">
+          <div class="config-label">FREE PROVIDERS</div>
+          
+          <div class="config-group">
+            <label>🚀 Groq API Key <span class="badge-free">FREE</span></label>
+            <div class="key-input-wrap">
+              <input type="password" id="groqKey" placeholder="gsk_... (get from console.groq.com)" class="key-input" />
+              <button class="reveal-btn" data-target="groqKey">👁</button>
+            </div>
+            <a href="https://console.groq.com/keys" target="_blank" rel="noopener" class="key-link">Get your free Groq API key →</a>
+          </div>
+
+          <div class="config-group">
+            <label>♊ Gemini API Key <span class="badge-free">FREE</span></label>
+            <div class="key-input-wrap">
+              <input type="password" id="geminiKey" placeholder="AIza... (get from aistudio.google.com)" class="key-input" />
+              <button class="reveal-btn" data-target="geminiKey">👁</button>
+            </div>
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="key-link">Get your free Gemini API key →</a>
+          </div>
+        </div>
+
+        <div class="config-section">
+          <div class="config-label">PAID PROVIDERS</div>
+          
+          <div class="config-group">
+            <label>⬡ OpenAI API Key</label>
+            <div class="key-input-wrap">
+              <input type="password" id="openaiKey" placeholder="sk-... (get from platform.openai.com)" class="key-input" />
+              <button class="reveal-btn" data-target="openaiKey">👁</button>
+            </div>
+            <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener" class="key-link">Get your OpenAI API key →</a>
+          </div>
+        </div>
+
+        <div class="key-note">
+          🔒 Keys are stored in your browser's localStorage and only used for direct API calls from your browser.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="apiKeyCancel">CANCEL</button>
+        <button class="btn-primary" id="apiKeySave">SAVE KEYS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="js/memory.js"></script>
+  <script src="js/services.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
